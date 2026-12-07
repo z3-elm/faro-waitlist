@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Faro App</title>
+<meta name="description" content="The Faro App is one place to plan a day or night out, from the first idea to the booking, with friends or on your own. Join the waitlist.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --mist:#EAF1F4;
+    --ink:#182430;
+    --red:#7A2331;
+    --pale:#C9DCE6;
+    --slate:#4A5A63;
+    --font:'DM Sans', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--mist);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--red);color:var(--mist);}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+
+  .wrap{max-width:620px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  header{text-align:center;padding:64px 0 8px;}
+  .logo{width:112px;margin:0 auto 20px;}
+  .logo svg{width:100%;height:auto;display:block;}
+  .beam{transform-origin:150px 122px;animation:sweep 10s linear infinite;}
+  @keyframes sweep{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.beam{animation:none;opacity:.4;}}
+
+  h1{font-weight:700;font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.1;letter-spacing:-0.02em;}
+  .tagline{font-style:italic;font-size:1.15rem;color:var(--slate);margin-top:12px;}
+
+  /* DESCRIPTION */
+  .lead{
+    font-weight:500;
+    font-size:clamp(1.35rem,4.5vw,1.7rem);
+    line-height:1.4;
+    letter-spacing:-0.01em;
+    text-align:center;
+    margin:48px auto 28px;
+    max-width:26ch;
+  }
+  .story{max-width:52ch;margin:0 auto;}
+  .story p{font-size:1.1rem;line-height:1.7;margin-bottom:18px;color:var(--ink);}
+  .aside{
+    max-width:52ch;
+    margin:28px auto 0;
+    font-size:.98rem;
+    line-height:1.6;
+    color:var(--slate);
+    border-left:3px solid var(--red);
+    padding-left:16px;
+  }
+
+  /* SIGNUP */
+  .signup-block{margin:56px 0 0;background:var(--pale);border-radius:16px;padding:32px 24px;text-align:center;}
+  .signup-block h2{font-weight:700;font-size:1.6rem;letter-spacing:-0.02em;margin-bottom:8px;}
+  .signup-block p{font-size:.98rem;color:var(--slate);margin-bottom:20px;}
+  form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  input[type=email]{flex:1 1 220px;max-width:320px;background:#fff;border:1px solid var(--pale);color:var(--ink);font-family:var(--font);font-size:.98rem;padding:14px 16px;border-radius:10px;min-width:0;}
+  input[type=email]::placeholder{color:var(--slate);opacity:.75;}
+  button{font-family:var(--font);font-weight:500;font-size:.98rem;background:var(--ink);color:var(--mist);border:none;padding:14px 22px;border-radius:10px;cursor:pointer;transition:background .18s ease;white-space:nowrap;}
+  button:hover{background:var(--red);}
+  button:disabled{opacity:.6;cursor:default;}
+  .status{font-size:.92rem;margin-top:14px;min-height:1.2em;margin-bottom:0 !important;}
+  .status.ok{color:var(--red);font-weight:500;}
+  .status.err{color:var(--slate);}
+
+  footer{text-align:center;padding:48px 0 56px;}
+  footer p{font-size:.8rem;color:var(--slate);}
+  footer .socials{margin-top:10px;display:flex;justify-content:center;gap:18px;}
+  footer a{font-size:.8rem;color:var(--slate);text-decoration:none;border-bottom:1px solid transparent;}
+  footer a:hover{color:var(--red);border-color:var(--red);}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+      <g class="beam">
+        <path d="M150 122 L 20 60 L 20 184 Z" fill="#C9DCE6" opacity="0.6"/>
+        <path d="M150 122 L 280 60 L 280 184 Z" fill="#C9DCE6" opacity="0.6"/>
+      </g>
+      <rect x="118" y="355" width="64" height="23" rx="2" fill="#182430"/>
+      <path d="M132 355 L 140 150 L 160 150 L 168 355 Z" fill="#EAF1F4" stroke="#182430" stroke-width="3"/>
+      <path d="M136 260 L 140 210 L 160 210 L 164 260 Z" fill="#7A2331"/>
+      <rect x="136" y="104" width="28" height="40" fill="#EAF1F4" stroke="#182430" stroke-width="3"/>
+      <path d="M132 104 L 150 82 L 168 104 Z" fill="#182430"/>
+      <circle cx="150" cy="66" r="4" fill="#7A2331"/>
+    </svg>
+  </div>
+  <h1>The Faro App</h1>
+  <p class="tagline">Guiding you to your next plan.</p>
+</header>
+
+<main class="wrap">
+  <p class="lead">One place to plan a day or night out, from the first idea to the booking.</p>
+
+  <div class="story">
+    <p>Add your friends, set where each of you is starting from, and Faro finds a spot that’s fair for everyone. Book it there and then, and your group confirms with a tap.</p>
+    <p>Going solo, or just after inspiration? Discover what’s trending near you, from activities to events, and plan it your way.</p>
+  </div>
+
+  <div class="signup-block" id="join">
+    <h2>Join the waitlist</h2>
+    <p>Be among the first to try it in London.</p>
+    <form id="waitlist-form" action="https://formspree.io/f/xljndbnq" method="POST">
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</main>
+
+<footer>
+  <p>The Faro App · London</p>
+  <div class="socials">
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+
+<script>
+  // Submits to Formspree (form xljndbnq) with fetch, so the page stays put.
+  var form = document.getElementById('waitlist-form');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    var label = btn.textContent;
+    btn.textContent = 'Joining…';
+    btn.disabled = true;
+    status.className = 'status';
+    status.textContent = '';
+    fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+      .then(function(res){
+        if(!res.ok){ throw new Error('failed'); }
+        status.textContent = 'You’re on the list. Thank you.';
+        status.className = 'status ok';
+        form.reset();
+      })
+      .catch(function(){
+        status.textContent = 'Something went wrong. Please try again in a moment.';
+        status.className = 'status err';
+      })
+      .finally(function(){
+        btn.textContent = label;
+        btn.disabled = false;
+      });
+  });
+</script>
+
+</body>
+</html>
